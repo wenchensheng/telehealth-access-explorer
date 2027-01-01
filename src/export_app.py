@@ -8,7 +8,7 @@ import json
 
 import pandas as pd
 
-from paths import APP_JSON, ATLAS, CLEAN_FILE, CMS_PAGE, CMS_URL, REPORTS, ROOT
+from paths import APP_JSON, ATLAS, CLEAN_FILE, REPORTS, ROOT
 
 SEGMENT_ORDER = {
     "rurality": ["Rural", "Urban"],
