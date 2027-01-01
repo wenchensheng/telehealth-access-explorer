@@ -1,5 +1,7 @@
 # Telehealth Access Explorer
 
+[![CI](https://github.com/wenchensheng/telehealth-access-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/wenchensheng/telehealth-access-explorer/actions/workflows/ci.yml)
+
 **A phone-first app that shows where Medicare patients still use telehealth, and who depends on it most.** Tap any state to see its trend since 2020, rural vs urban use, age bands, equity gaps and its rank, all from public CMS data. It installs to your home screen and works offline.
 
 Built with SQL (SQLite), Python (pandas, Jupyter) and a static D3 web app on GitHub Pages. Nothing to install to try it.
@@ -75,11 +77,14 @@ A quarter selector (2020 Q1 to 2026 Q1) in the header drives every screen. Views
 
 ## How to run
 
+Requires Python 3.10–3.12.
+
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python run_all.py                 # fetch -> clean -> SQL -> findings -> app JSON -> QR -> notebook (~5 s)
-pytest -q                         # 8 tests
+ruff check src tests scripts tools run_all.py
+pytest -q                         # 8 tests; uses the committed CMS snapshot, no download
 python -m http.server -d docs 8000   # open http://localhost:8000
 # optional phone-size browser check + screenshots (needs Chrome):
 python -m playwright install chromium   # or pass --chrome /path/to/chrome
@@ -87,6 +92,8 @@ python scripts/verify_mobile.py
 ```
 
 Use `python run_all.py --offline` to build from the committed CMS snapshot without downloading.
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs ruff and pytest on Python 3.10–3.12 for every push and pull request.
 
 ## Project structure
 
